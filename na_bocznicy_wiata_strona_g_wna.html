@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Na Bocznicy Świata — Zapiski, materiały i archiwum</title>
+    
+    <!-- Szeryfowe kroje pisma z Google Fonts z pełnym wsparciem polskich znaków -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           ZMIENNE KOLORYSTYCZNE I TYPOGRAFIA (STYL RETRO / ZŁAMANE BARWY)
+           Zakaz czystej czerni (#000000) i czystej bieli (#FFFFFF).
+           ========================================================================== */
+        :root {
+            --bg-papier: #F4F0E6;         /* Ciepły, lekko pożółkły papier czerpany */
+            --bg-pergamin: #EAE3D2;       /* Ciemniejszy odcień do wyróżnień i kart */
+            --bg-pergamin-ciemny: #DFD6C1;/* Kolor po najechaniu myszką */
+            --tekst-atrament: #2B2623;    /* Głęboki, złamany grafitowo-brązowy tusz */
+            --tekst-wyblakly: #665E57;    /* Przygaszony brąz do dat i podpisów */
+            --akcent-rdza: #7A3B2E;       /* Zgaszona cegła / rdza kolejowa */
+            --akcent-rdza-ciemna: #5C2B21;/* Ciemniejszy odcień rdzy */
+            --akcent-zielen: #3E5641;     /* Przygaszona zieleń mchu */
+            --linia-prasowa: #C4B9A3;     /* Cienkie linie oddzielające */
+            
+            --font-naglowki: 'Playfair Display', Georgia, serif;
+            --font-tekst: 'Lora', 'Times New Roman', serif;
+            --font-maszynowy: 'Courier Prime', 'Courier New', monospace;
+        }
+
+        /* ==========================================================================
+           PODSTAWOWE STYLE I UKŁAD
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-papier);
+            color: var(--tekst-atrament);
+            font-family: var(--font-tekst);
+            font-size: 18px;
+            line-height: 1.7;
+            /* Wyłączenie sztucznego wygładzania fontów dla surowszego efektu druku */
+            -webkit-font-smoothing: auto;
+            -moz-osx-font-smoothing: auto;
+        }
+
+        body {
+            background-color: var(--bg-papier);
+            /* Subtelna tekstura papieru za pomocą delikatnego gradientu */
+            background-image: radial-gradient(var(--linia-prasowa) 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            background-position: 0 0;
+            padding: 20px 16px 60px;
+        }
+
+        /* Główny kontener przypominający kolumnę książkową lub prasową */
+        .kontener {
+            max-width: 740px;
+            margin: 0 auto;
+            background-color: var(--bg-papier);
+            border: 1px solid var(--linia-prasowa);
+            padding: 40px 36px;
+            box-shadow: 4px 4px 0px var(--bg-pergamin);
+        }
+
+        a {
+            color: var(--akcent-rdza);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--akcent-zielen);
+        }
+
+        /* ==========================================================================
+           NAGŁÓWEK STRONY (HEADER)
+           ========================================================================== */
+        header {
+            text-align: center;
+            padding-bottom: 28px;
+            border-bottom: 2px solid var(--tekst-atrament);
+            margin-bottom: 28px;
+        }
+
+        .logo-ramka {
+            width: 116px;
+            height: 116px;
+            margin: 0 auto 16px;
+            border: 2px solid var(--tekst-atrament);
+            padding: 4px;
+            background-color: var(--bg-pergamin);
+            border-radius: 4px; /* Lekko zaokrąglone rogi w stylu starej fotografii */
+        }
+
+        .logo-ramka img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: sepia(12%) contrast(96%); /* Delikatne dopasowanie zdjęcia do palety */
+        }
+
+        h1.tytul-strony {
+            font-family: var(--font-naglowki);
+            font-size: 2.35rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--tekst-atrament);
+            margin-bottom: 6px;
+            line-height: 1.2;
+        }
+
+        .podtytul-strony {
+            font-family: var(--font-tekst);
+            font-style: italic;
+            color: var(--tekst-wyblakly);
+            font-size: 1.05rem;
+            margin-bottom: 22px;
+        }
+
+        /* Nawigacja */
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 22px;
+            padding-top: 14px;
+            border-top: 1px solid var(--linia-prasowa);
+            font-family: var(--font-maszynowy);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--tekst-atrament);
+            padding: 4px 6px;
+            border-bottom: 1px solid transparent;
+        }
+
+        nav a:hover {
+            color: var(--akcent-rdza);
+            border-bottom: 1px solid var(--akcent-rdza);
+        }
+
+        /* ==========================================================================
+           WYSZUKIWARKA I FILTRY KATEGORII
+           ========================================================================== */
+        .narzedzia {
+            background-color: var(--bg-pergamin);
+            border: 1px solid var(--linia-prasowa);
+            padding: 18px;
+            margin-bottom: 36px;
+            border-radius: 3px;
+        }
+
+        .wyszukiwarka-box {
+            margin-bottom: 14px;
+        }
+
+        .wyszukiwarka-box label {
+            display: block;
+            font-family: var(--font-maszynowy);
+            font-size: 0.82rem;
+            color: var(--tekst-wyblakly);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        #pole-szukaj {
+            width: 100%;
+            padding: 10px 12px;
+            font-family: var(--font-tekst);
+            font-size: 0.95rem;
+            background-color: var(--bg-papier);
+            color: var(--tekst-atrament);
+            border: 1px solid var(--linia-prasowa);
+            border-radius: 2px;
+            outline: none;
+        }
+
+        #pole-szukaj:focus {
+            border-color: var(--akcent-rdza);
+        }
+
+        .filtry-kategorii {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filtry-etykieta {
+            font-family: var(--font-maszynowy);
+            font-size: 0.82rem;
+            color: var(--tekst-wyblakly);
+            margin-right: 4px;
+            text-transform: uppercase;
+        }
+
+        .przycisk-filtr {
+            font-family: var(--font-maszynowy);
+            font-size: 0.85rem;
+            padding: 5px 12px;
+            background-color: var(--bg-papier);
+            color: var(--tekst-atrament);
+            border: 1px solid var(--linia-prasowa);
+            cursor: pointer;
+            border-radius: 2px;
+            transition: all 0.15s ease;
+        }
+
+        .przycisk-filtr:hover {
+            background-color: var(--bg-pergamin-ciemny);
+        }
+
+        .przycisk-filtr.aktywny {
+            background-color: var(--akcent-rdza);
+            color: var(--bg-papier);
+            border-color: var(--akcent-rdza);
+        }
+
+        /* ==========================================================================
+           NAGŁÓWKI SEKCJI
+           ========================================================================== */
+        .naglowek-sekcji {
+            font-family: var(--font-naglowki);
+            font-size: 1.65rem;
+            color: var(--tekst-atrament);
+            border-bottom: 1px solid var(--tekst-atrament);
+            padding-bottom: 8px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .naglowek-sekcji span {
+            font-family: var(--font-maszynowy);
+            font-size: 0.8rem;
+            color: var(--tekst-wyblakly);
+            font-weight: normal;
+        }
+
+        /* ==========================================================================
+           MIKROWPISY (RECENZJE, RÓŻNOŚCI, RELACJE)
+           ========================================================================== */
+        .lista-wpisow {
+            margin-bottom: 48px;
+        }
+
+        .wpis {
+            padding-bottom: 28px;
+            margin-bottom: 28px;
+            border-bottom: 1px dashed var(--linia-prasowa);
+        }
+
+        .wpis:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .wpis-meta {
+            font-family: var(--font-maszynowy);
+            font-size: 0.82rem;
+            color: var(--tekst-wyblakly);
+            margin-bottom: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .kategoria-znaczek {
+            background-color: var(--bg-pergamin);
+            border: 1px solid var(--linia-prasowa);
+            padding: 1px 8px;
+            color: var(--akcent-rdza);
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 0.75rem;
+            border-radius: 2px;
+        }
+
+        .wpis h3 {
+            font-family: var(--font-naglowki);
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .wpis p {
+            margin-bottom: 14px;
+        }
+
+        .wpis figure {
+            margin: 18px 0;
+            background-color: var(--bg-pergamin);
+            padding: 8px;
+            border: 1px solid var(--linia-prasowa);
+        }
+
+        .wpis figure img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: sepia(8%);
+        }
+
+        .wpis figcaption {
+            font-family: var(--font-maszynowy);
+            font-size: 0.8rem;
+            color: var(--tekst-wyblakly);
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        /* Przycisk otwierający/przewijający do komentarzy */
+        .wpis-stopka {
+            margin-top: 12px;
+            font-family: var(--font-maszynowy);
+            font-size: 0.85rem;
+        }
+
+        .komunikat-brak {
+            display: none;
+            padding: 20px;
+            background-color: var(--bg-pergamin);
+            border: 1px solid var(--linia-prasowa);
+            text-align: center;
+            font-style: italic;
+            color: var(--tekst-wyblakly);
+        }
+
+        /* ==========================================================================
+           MATERIAŁY DO POBRANIA (PREZENTACJE, NOTATKI)
+           ========================================================================== */
+        .sekcja-materialy {
+            margin-bottom: 48px;
+        }
+
+        .lista-plikow {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .karta-pliku {
+            background-color: var(--bg-pergamin);
+            border: 1px solid var(--linia-prasowa);
+            padding: 18px 20px;
+            border-radius: 3px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .plik-gora {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .plik-tytul {
+            font-family: var(--font-naglowki);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--tekst-atrament);
+        }
+
+        .plik-format {
+            font-family: var(--font-maszynowy);
+            font-size: 0.78rem;
+            background-color: var(--bg-papier);
+            border: 1px solid var(--linia-prasowa);
+            padding: 2px 8px;
+            color: var(--tekst-wyblakly);
+        }
+
+        .plik-opis {
+            font-size: 0.95rem;
+            color: var(--tekst-atrament);
+        }
+
+        .plik-dol {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 10px;
+            border-top: 1px solid var(--linia-prasowa);
+        }
+
+        .przycisk-pobierz {
+            display: inline-block;
+            font-family: var(--font-maszynowy);
+            font-size: 0.88rem;
+            font-weight: bold;
+            text-decoration: none;
+            background-color: var(--akcent-rdza);
+            color: var(--bg-papier);
+            padding: 7px 16px;
+            border: 1px solid var(--akcent-rdza-ciemna);
+            border-radius: 2px;
+            transition: background-color 0.2s ease;
+        }
+
+        .przycisk-pobierz:hover {
+            background-color: var(--akcent-rdza-ciemna);
+            color: var(--bg-papier);
+        }
+
+        .licznik-pobran {
+            font-family: var(--font-maszynowy);
+            font-size: 0.82rem;
+            color: var(--tekst-wyblakly);
+        }
+
+        /* ==========================================================================
+           SEKCJA KOMENTARZY (GISCUS / GITHUB DISCUSSIONS)
+           ========================================================================== */
+        .sekcja-komentarze {
+            margin-bottom: 48px;
+            padding: 20px;
+            background-color: var(--bg-pergamin);
+            border: 1px solid var(--linia-prasowa);
+            border-radius: 3px;
+        }
+
+        .komentarze-info {
+            font-size: 0.9rem;
+            color: var(--tekst-wyblakly);
+            margin-bottom: 16px;
+            font-style: italic;
+        }
+
+        /* ==========================================================================
+           SEKCJA "O MNIE" (NA DOLE STRONY)
+           ========================================================================== */
+        .sekcja-o-mnie {
+            border-top: 2px solid var(--tekst-atrament);
+            padding-top: 32px;
+            margin-top: 20px;
+        }
+
+        .o-mnie-uklad {
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+
+        .o-mnie-zdjecie {
+            flex-shrink: 0;
+            width: 130px;
+            border: 1px solid var(--tekst-atrament);
+            padding: 4px;
+            background-color: var(--bg-pergamin);
+        }
+
+        .o-mnie-zdjecie img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: sepia(12%);
+        }
+
+        .o-mnie-tresc h2 {
+            font-family: var(--font-naglowki);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .o-mnie-tresc p {
+            font-size: 0.96rem;
+            margin-bottom: 12px;
+        }
+
+        .o-mnie-linki {
+            font-family: var(--font-maszynowy);
+            font-size: 0.85rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        /* ==========================================================================
+           STOPKA (FOOTER)
+           ========================================================================== */
+        footer {
+            margin-top: 36px;
+            padding-top: 16px;
+            border-top: 1px solid var(--linia-prasowa);
+            text-align: center;
+            font-family: var(--font-maszynowy);
+            font-size: 0.8rem;
+            color: var(--tekst-wyblakly);
+        }
+
+        /* ==========================================================================
+           RESPONSYWNOŚĆ (TELEFONY I TABLETY)
+           ========================================================================== */
+        @media (max-width: 640px) {
+            .kontener {
+                padding: 24px 18px;
+            }
+
+            h1.tytul-strony {
+                font-size: 1.85rem;
+            }
+
+            .o-mnie-uklad {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .o-mnie-linki {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="kontener">
+
+    <!-- ======================================================================
+         1. NAGŁÓWEK STRONY
+         ====================================================================== -->
+    <header>
+        <div class="logo-ramka">
+            <!-- Plik logobocznicy.png musi znajdować się w tym samym folderze co index.html -->
+            <img src="logobocznicy.png" alt="Logo bloga Na Bocznicy Świata" onerror="this.src='https://placehold.co/200x200/EAE3D2/2B2623?text=Na+Bocznicy'">
+        </div>
+        <h1 class="tytul-strony">Na Bocznicy Świata</h1>
+        <p class="podtytul-strony">Zapiski o historii, językach obcych i wszystkim, co warte zatrzymania</p>
+
+        <nav aria-label="Główna nawigacja">
+            <a href="#mikrowpisy">Mikrowpisy</a>
+            <a href="#materialy">Materiały do pobrania</a>
+            <a href="#komentarze">Księga gości</a>
+            <a href="#o-mnie">O mnie</a>
+            <!-- Tutaj możesz wpisać adres swojego głównego bloga -->
+            <a href="https://twoj-glowny-blog.blogspot.com" target="_blank" rel="noopener">Główny blog &rarr;</a>
+        </nav>
+    </header>
+
+    <!-- ======================================================================
+         2. WYSZUKIWARKA I FILTROWANIE KATEGORII
+         ====================================================================== -->
+    <section class="narzedzia" aria-label="Wyszukiwanie i filtrowanie">
+        <div class="wyszukiwarka-box">
+            <label for="pole-szukaj">Przeszukaj zapiski i materiały:</label>
+            <input type="text" id="pole-szukaj" placeholder="Wpisz słowo kluczowe (np. łacina, kolej, książka, prezentacja)...">
+        </div>
+
+        <div class="filtry-kategorii" role="group" aria-label="Filtruj wpisy według kategorii">
+            <span class="filtry-etykieta">Kategoria wpisów:</span>
+            <button type="button" class="przycisk-filtr aktywny" data-kategoria="wszystkie">Wszystkie</button>
+            <button type="button" class="przycisk-filtr" data-kategoria="recenzje">Recenzje</button>
+            <button type="button" class="przycisk-filtr" data-kategoria="roznosci">Różności</button>
+            <button type="button" class="przycisk-filtr" data-kategoria="relacje">Relacje</button>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         3. SEKCJA MIKROWPISÓW
+         
+         JAK DODAĆ NOWY WPIS?
+         Skopiuj poniższy blok od <article...> do </article> i wklej go nad 
+         pierwszym istniejącym wpisem. Zmień data-kategoria na jedną z trzech:
+         "recenzje", "roznosci" lub "relacje".
+         ====================================================================== -->
+    <section id="mikrowpisy" class="lista-wpisow">
+        <h2 class="naglowek-sekcji">
+            Krótkie zapiski
+            <span>[Notatki zbyt krótkie na główny blog]</span>
+        </h2>
+
+        <!--
+        SZABLON NOWEGO WPISU (skopiuj i usuń znaki komentarza):
+        <article class="wpis element-przeszukiwany" data-kategoria="roznosci">
+            <div class="wpis-meta">
+                <time datetime="2026-12-11">11 grudnia 2026</time>
+                <span class="kategoria-znaczek">Różności</span>
+            </div>
+            <h3>Tytuł Twojego nowego wpisu</h3>
+            <p>Treść pierwszego akapitu...</p>
+            <div class="wpis-stopka">
+                <a href="#komentarze">Skomentuj w księdze gości &darr;</a>
+            </div>
+        </article>
+        -->
+
+        <!-- PRZYKŁADOWY WPIS 1 -->
+        <article class="wpis element-przeszukiwany" data-kategoria="roznosci">
+            <div class="wpis-meta">
+                <time datetime="2026-12-08">8 grudnia 2026</time>
+                <span class="kategoria-znaczek">Różności</span>
+            </div>
+            <h3>O tym, jak jedno łacińskie słowo potrafi zmienić sens całego zdania</h3>
+            <p>
+                Przeglądając wczoraj wieczorem stare wydanie słownika szkolnego, trafiłem na czasownik <em>colere</em>. 
+                Zaskakujące, jak z jednego pnia wyrosła zarówno uprawa roli (kultywacja), jak i troska o bogów (kult) 
+                oraz pielęgnowanie ducha (kultura). Dla Rzymianina dbanie o własny umysł było dokładnie tym samym, 
+                co oranie pola przed zasiewem.
+            </p>
+            <div class="wpis-stopka">
+                <a href="#komentarze">Skomentuj w księdze gości &darr;</a>
+            </div>
+        </article>
+
+        <!-- PRZYKŁADOWY WPIS 2 (Z OBRAZKIEM) -->
+        <article class="wpis element-przeszukiwany" data-kategoria="relacje">
+            <div class="wpis-meta">
+                <time datetime="2026-11-24">24 listopada 2026</time>
+                <span class="kategoria-znaczek">Relacje</span>
+            </div>
+            <h3>Listopadowy spacer wzdłuż nieczynnej linii kolejowej</h3>
+            <p>
+                Mgła trzymała się torowiska aż do południa. Stare semafory kształtowe wciąż stoją przy nasypie, 
+                choć ostatni pociąg osobowy przejechał tędy kilkanaście lat temu. Zrobiłem kilka zdjęć – 
+                na główny blog szykuję z tego większy materiał historyczny, a tu zostawiam małą zapowiedź.
+            </p>
+            <figure>
+                <!-- Podmień ścieżkę src na własne zdjęcie wrzucone do folderu zdjecia/ -->
+                <img src="https://placehold.co/680x380/DFD6C1/2B2623?text=Miejsce+na+Twoje+zdjecie+z+wyprawy" alt="Stare tory kolejowe we mgle">
+                <figcaption>Widok na stary semafor wjazdowy – listopad 2026.</figcaption>
+            </figure>
+            <div class="wpis-stopka">
+                <a href="#komentarze">Skomentuj w księdze gości &darr;</a>
+            </div>
+        </article>
+
+        <!-- PRZYKŁADOWY WPIS 3 -->
+        <article class="wpis element-przeszukiwany" data-kategoria="recenzje">
+            <div class="wpis-meta">
+                <time datetime="2026-11-10">10 listopada 2026</time>
+                <span class="kategoria-znaczek">Recenzje</span>
+            </div>
+            <h3>Krótka nota o „Dziejach pisma” – lektura na dwa wieczory</h3>
+            <p>
+                Niewielka książeczka znaleziona w antykwariacie za kilkanaście złotych okazała się lepsza niż 
+                niejedna gruba encyklopedia. Autor bez zbędnego żargonu pokazuje, jak fenickie znaki handlowe 
+                przekształciły się w grecki alfabet, a potem w litery, które teraz czytasz na ekranie. Zdecydowanie warto.
+            </p>
+            <div class="wpis-stopka">
+                <a href="#komentarze">Skomentuj w księdze gości &darr;</a>
+            </div>
+        </article>
+
+        <div id="brak-wpisow" class="komunikat-brak">
+            Nie znaleziono wpisów pasujących do podanych kryteriów.
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         4. SEKCJA MATERIAŁÓW DO POBRANIA
+         
+         JAK DODAĆ NOWY PLIK?
+         1. Wrzuć plik (np. prezentacja.pdf) na GitHuba do folderu "materialy".
+         2. Skopiuj blok <div class="karta-pliku..."> i zmień atrybut 
+            data-plik-id na unikalną nazwę (np. "prezentacja-historia-2"), 
+            aby licznik pobrań liczył go osobno.
+         ====================================================================== -->
+    <section id="materialy" class="sekcja-materialy">
+        <h2 class="naglowek-sekcji">
+            Materiały do pobrania
+            <span>[Prezentacje, notatki i opracowania]</span>
+        </h2>
+
+        <div class="lista-plikow">
+
+            <!-- PRZYKŁADOWY PLIK 1 -->
+            <div class="karta-pliku element-przeszukiwany" data-plik-id="prezentacja-jezyki-indoeuropejskie">
+                <div class="plik-gora">
+                    <h3 class="plik-tytul">Skąd wzięły się języki Europy? Wprowadzenie do indoeuropeistyki</h3>
+                    <span class="plik-format">PDF &bull; 3,4 MB</span>
+                </div>
+                <p class="plik-opis">
+                    Prezentacja przygotowana na szkolne koło zainteresowań. Zawiera drzewa genealogiczne języków, 
+                    porównanie podstawowych słów w łacinie, grece, sanskrycie i polszczyźnie oraz mapy wędrówek ludów.
+                </p>
+                <div class="plik-dol">
+                    <!-- Zmień href na ścieżkę do Twojego pliku, np. href="materialy/jezyki.pdf" -->
+                    <a href="materialy/przykladowa-prezentacja.pdf" download class="przycisk-pobierz" data-id="prezentacja-jezyki-indoeuropejskie">
+                        Pobierz materiał
+                    </a>
+                    <span class="licznik-pobran">
+                        Liczba pobrań: <strong id="licznik-prezentacja-jezyki-indoeuropejskie">...</strong>
+                    </span>
+                </div>
+            </div>
+
+            <!-- PRZYKŁADOWY PLIK 2 -->
+            <div class="karta-pliku element-przeszukiwany" data-plik-id="notatki-koleje-galicji">
+                <div class="plik-gora">
+                    <h3 class="plik-tytul">Zestawienie najważniejszych linii kolejowych dawnej Galicji</h3>
+                    <span class="plik-format">PDF &bull; 1,8 MB</span>
+                </div>
+                <p class="plik-opis">
+                    Krótkie opracowanie z datami otwarcia poszczególnych odcinków, nazwami towarzystw kolejowych 
+                    oraz spisem ciekawych stacji wartych odwiedzenia.
+                </p>
+                <div class="plik-dol">
+                    <a href="materialy/koleje-galicji.pdf" download class="przycisk-pobierz" data-id="notatki-koleje-galicji">
+                        Pobierz materiał
+                    </a>
+                    <span class="licznik-pobran">
+                        Liczba pobrań: <strong id="licznik-notatki-koleje-galicji">...</strong>
+                    </span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         5. KOMENTARZE / KSIĘGA GOŚCI (GISCUS)
+         ====================================================================== -->
+    <section id="komentarze" class="sekcja-komentarze">
+        <h2 class="naglowek-sekcji">
+            Księga gości i komentarze
+            <span>[Dyskusja przez GitHub]</span>
+        </h2>
+        <p class="komentarze-info">
+            Masz pytanie do prezentacji, chcesz sprostować jakąś ciekawostkę albo po prostu zostawić ślad po wizycie? Napisz poniżej.
+        </p>
+
+        <!-- 
+        INSTRUKCJA URUCHOMIENIA KOMENTARZY:
+        1. Wejdź na stronę https://giscus.app/pl
+        2. Wpisz nazwę swojego repozytorium GitHub (np. twojanazwa/nabocznicy).
+        3. Skopiuj wygenerowany tam kod <script src="https://giscus.app/client.js" ...></script>
+           i wklej go w miejsce poniższego komunikatu.
+        -->
+        <div id="giscus-kontener">
+            <p style="font-family: var(--font-maszynowy); font-size: 0.85rem; color: var(--tekst-wyblakly); border: 1px dashed var(--linia-prasowa); padding: 14px;">
+                [Miejsce na widżet komentarzy Giscus — po opublikowaniu strony na GitHubie wklej tu swój kod z giscus.app]
+            </p>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         6. SEKCJA "O MNIE" (NA DOLE STRONY)
+         ====================================================================== -->
+    <section id="o-mnie" class="sekcja-o-mnie">
+        <div class="o-mnie-uklad">
+            <div class="o-mnie-zdjecie">
+                <!-- Twoje zdjęcie profilowe logobocznicy.png -->
+                <img src="logobocznicy.png" alt="Autor bloga Na Bocznicy Świata" onerror="this.src='https://placehold.co/260x320/EAE3D2/2B2623?text=Autor'">
+            </div>
+            <div class="o-mnie-tresc">
+                <h2>O mnie</h2>
+                <p>
+                    Cześć! Mam 16 lat i prowadzę bloga <strong>„Na Bocznicy Świata”</strong>. 
+                    Interesuję się historią, językami obcymi, dawną infrastrukturą i wszystkimi tymi rzeczami, 
+                    obok których większość ludzi przechodzi obojętnie.
+                </p>
+                <p>
+                    Ta strona to moje cyfrowe zaplecze – miejsce na krótsze notatki, recenzje przeczytanych książek 
+                    oraz prezentacje i notatki, którymi chcę się podzielić z innymi ciekawymi świata.
+                </p>
+                <div class="o-mnie-linki">
+                    <a href="https://twoj-glowny-blog.blogspot.com" target="_blank" rel="noopener">Główny blog</a>
+                    <span>&bull;</span>
+                    <a href="mailto:twoj.email@przyklad.pl">Napisz do mnie e-mail</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         7. STOPKA
+         ====================================================================== -->
+    <footer>
+        <p>Na Bocznicy Świata &copy; 2026 &mdash; Złożono z miłości do papieru i spokojnego czytania.</p>
+    </footer>
+
+</div>
+
+<!-- ==========================================================================
+     SKRYPTY JAVASCRIPT:
+     1. Wyszukiwarka na żywo
+     2. Filtrowanie mikrowpisów po kategoriach
+     3. Licznik pobrań (oparty o darmowe, publiczne API CounterAPI)
+     ========================================================================== -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        
+        /* ----------------------------------------------------------------------
+           A. WYSZUKIWARKA I FILTROWANIE KATEGORII
+           ---------------------------------------------------------------------- */
+        const poleSzukaj = document.getElementById('pole-szukaj');
+        const przyciskiFiltru = document.querySelectorAll('.przycisk-filtr');
+        const wpisy = document.querySelectorAll('.wpis');
+        const kartyPlikow = document.querySelectorAll('.karta-pliku');
+        const komunikatBrak = document.getElementById('brak-wpisow');
+
+        let aktualnaKategoria = 'wszystkie';
+
+        function filtrujTresc() {
+            const szukanaFraza = poleSzukaj.value.toLowerCase().trim();
+            let widoczneWpisy = 0;
+
+            // 1. Filtrowanie mikrowpisów (uwzględnia zarówno kategorię, jak i wpisaną frazę)
+            wpisy.forEach(wpis => {
+                const kategoriaWpisu = wpis.getAttribute('data-kategoria');
+                const tekstWpisu = wpis.innerText.toLowerCase();
+
+                const pasujeKategoria = (aktualnaKategoria === 'wszystkie' || kategoriaWpisu === aktualnaKategoria);
+                const pasujeTekst = tekstWpisu.includes(szukanaFraza);
+
+                if (pasujeKategoria && pasujeTekst) {
+                    wpis.style.display = 'block';
+                    widoczneWpisy++;
+                } else {
+                    wpis.style.display = 'none';
+                }
+            });
+
+            // Pokaż komunikat, jeśli żaden wpis nie pasuje
+            komunikatBrak.style.display = (widoczneWpisy === 0) ? 'block' : 'none';
+
+            // 2. Filtrowanie materiałów do pobrania (po wpisanej frazie)
+            kartyPlikow.forEach(karta => {
+                const tekstKarty = karta.innerText.toLowerCase();
+                if (tekstKarty.includes(szukanaFraza)) {
+                    karta.style.display = 'flex';
+                } else {
+                    karta.style.display = 'none';
+                }
+            });
+        }
+
+        // Nasłuchiwanie wpisywania w wyszukiwarkę
+        poleSzukaj.addEventListener('input', filtrujTresc);
+
+        // Nasłuchiwanie kliknięć w przyciski kategorii
+        przyciskiFiltru.forEach(przycisk => {
+            przycisk.addEventListener('click', () => {
+                przyciskiFiltru.forEach(p => p.classList.remove('aktywny'));
+                przycisk.classList.add('aktywny');
+                aktualnaKategoria = przycisk.getAttribute('data-kategoria');
+                filtrujTresc();
+            });
+        });
+
+        /* ----------------------------------------------------------------------
+           B. LICZNIK POBRAŃ PLIKÓW (Darmowe API liczników)
+           ---------------------------------------------------------------------- */
+        const przestrzenNazw = 'nabocznicyswiata-blog'; // Unikalny identyfikator Twojej strony
+        const przyciskiPobierz = document.querySelectorAll('.przycisk-pobierz');
+
+        // Pobieranie aktualnej liczby pobrań przy załadowaniu strony
+        przyciskiPobierz.forEach(przycisk => {
+            const idPliku = przycisk.getAttribute('data-id');
+            const elementLicznika = document.getElementById(`licznik-${idPliku}`);
+
+            if (elementLicznika) {
+                fetch(`https://api.counterapi.dev/v1/${przestrzenNazw}/${idPliku}`)
+                    .then(odpowiedz => odpowiedz.json())
+                    .then(dane => {
+                        elementLicznika.textContent = dane.count || 0;
+                    })
+                    .catch(() => {
+                        // Gdy licznik nie był jeszcze użyty ani razu, API zwraca błąd 404 -> ustawiamy 0
+                        elementLicznika.textContent = '0';
+                    });
+            }
+
+            // Zwiększanie licznika o 1 po kliknięciu "Pobierz materiał"
+            przycisk.addEventListener('click', () => {
+                fetch(`https://api.counterapi.dev/v1/${przestrzenNazw}/${idPliku}/up`)
+                    .then(odpowiedz => odpowiedz.json())
+                    .then(dane => {
+                        if (elementLicznika && dane.count !== undefined) {
+                            elementLicznika.textContent = dane.count;
+                        }
+                    })
+                    .catch(err => console.warn('Nie udało się zaktualizować licznika:', err));
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
